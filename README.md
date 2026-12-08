@@ -1,6 +1,6 @@
 # Skills and Plugins
 
-A personal library of reusable AI skills, agents and plugins.
+A personal library of AI skills, agents, and plugins focused on automation, productivity, reusability, integration, and experimentation with artificial intelligence. 
 
 ## Available skills
 

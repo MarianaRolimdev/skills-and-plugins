@@ -118,6 +118,7 @@ try {
     $canonical = [System.IO.File]::ReadAllText((Join-Path $skill 'examples\manual-customer.json'), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
     $canonical.customer_heading_level = 2
     $canonical | Add-Member -NotePropertyName customer_parent_heading -NotePropertyValue 'Customer chapters'
+    $canonical.enforce_compact_lookup = $false
 
     $stepsInput = Join-Path $root 'steps-canonical.json'
     $stepsMerge = Join-Path $root 'steps-merge.json'

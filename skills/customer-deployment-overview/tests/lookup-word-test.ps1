@@ -107,24 +107,17 @@ try {
         sections = @(@{ heading = 'Recent Pull Requests'; paragraphs = @('User-authored historical details.') })
     }
     [System.IO.File]::WriteAllText($legacyInput, ($legacy | ConvertTo-Json -Depth 20), (New-Object System.Text.UTF8Encoding($false)))
-    & $merge -DocumentPath $guide -InputPath $legacyInput
-    $legacyHash = (Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash
-    $canonical = [System.IO.File]::ReadAllText((Join-Path $skill 'examples\manual-customer.json'), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
-    $canonical.customer = 'Legacy Customer'
-    $canonical.customer_heading_level = 2
-    $canonical | Add-Member -NotePropertyName customer_parent_heading -NotePropertyValue 'Customer chapters'
-    $canonicalPath = Join-Path $root 'legacy-canonical.json'
-    $compactPath = Join-Path $root 'legacy-compact.json'
-    [System.IO.File]::WriteAllText($canonicalPath, ($canonical | ConvertTo-Json -Depth 20), (New-Object System.Text.UTF8Encoding($false)))
-    & python $builder word-input --input $canonicalPath --document-hash $legacyHash --output $compactPath
-    if ($LASTEXITCODE -ne 0) { throw 'Legacy compact input generation failed.' }
     $legacyRejected = $false
-    try { & $merge -DocumentPath $guide -InputPath $compactPath } catch {
+    $legacyBefore = (Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash
+    try { & $merge -DocumentPath $guide -InputPath $legacyInput } catch {
         if ($_.Exception.Message -notmatch 'legacy deployment sections') { throw }
         $legacyRejected = $true
     }
-    if (-not $legacyRejected -or (Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash -ne $legacyHash) { throw 'The compact merge did not preserve the existing legacy chapter.' }
-    if (-not (Inspect-Guide).Text.Contains('User-authored historical details.')) { throw 'Legacy user content was not preserved.' }
+    if (-not $legacyRejected -or (Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash -ne $legacyBefore) { throw 'A legacy chapter update did not fail closed.' }
+    $legacyHash = $legacyBefore
+    $canonical = [System.IO.File]::ReadAllText((Join-Path $skill 'examples\manual-customer.json'), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    $canonical.customer_heading_level = 2
+    $canonical | Add-Member -NotePropertyName customer_parent_heading -NotePropertyValue 'Customer chapters'
 
     $stepsInput = Join-Path $root 'steps-canonical.json'
     $stepsMerge = Join-Path $root 'steps-merge.json'
@@ -138,13 +131,10 @@ try {
     $stepsText = (Inspect-Guide).Text
     $examplePos = $stepsText.IndexOf('Example Pipeline Customer')
     $exampleContentPos = $stepsText.IndexOf('Example Core')
-    $legacyPos = $stepsText.IndexOf('Legacy Customer')
-    $legacyContentPos = $stepsText.IndexOf('User-authored historical details.')
     $stepsPos = $stepsText.IndexOf('Steps Customer')
     $stepsContentPos = $stepsText.IndexOf('1. Manual Dataverse solution export and import')
     $markerPos = $stepsText.IndexOf('[[END-CUSTOMERS:DO-NOT-DELETE]]')
-    if ($examplePos -lt 0 -or $exampleContentPos -le $examplePos -or $legacyPos -le $exampleContentPos -or
-        $legacyContentPos -le $legacyPos -or $stepsPos -le $legacyContentPos -or
+    if ($examplePos -lt 0 -or $exampleContentPos -le $examplePos -or $stepsPos -le $exampleContentPos -or
         $stepsContentPos -le $stepsPos -or $markerPos -le $stepsContentPos) {
         throw 'Customer content or numbered steps are outside their chapter.'
     }

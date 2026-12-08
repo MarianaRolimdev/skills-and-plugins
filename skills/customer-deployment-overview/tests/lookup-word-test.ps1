@@ -61,7 +61,7 @@ try {
         $formatDoc = $formatWord.Documents.Open($guide, $false, $false)
         $formatDoc.Tables.Item(2).Cell(2, 2).Range.Font.Italic = 1
         $formatDoc.Save()
-        $originalItalic = $formatDoc.Tables.Item(2).Cell(2, 2).Range.Characters.Item(1).Font.Italic
+        $originalItalic = [bool]$formatDoc.Tables.Item(2).Cell(2, 2).Range.Characters.Item(1).Font.Italic
         $originalLinks = $formatDoc.Hyperlinks.Count
     }
     finally { if ($null -ne $formatDoc) { $formatDoc.Close(0) }; $formatWord.Quit() }
@@ -83,7 +83,7 @@ try {
         $checkWord.DisplayAlerts = 0
         $checkWord.AutomationSecurity = 3
         $checkDoc = $checkWord.Documents.Open($guide, $false, $true)
-        if ($checkDoc.Tables.Item(2).Cell(2, 2).Range.Characters.Item(1).Font.Italic -ne $originalItalic -or $checkDoc.Hyperlinks.Count -lt $originalLinks) {
+        if ([bool]$checkDoc.Tables.Item(2).Cell(2, 2).Range.Characters.Item(1).Font.Italic -ne $originalItalic -or $checkDoc.Hyperlinks.Count -lt $originalLinks) {
             throw 'An unchanged PR cell lost its manual formatting or hyperlink.'
         }
     }

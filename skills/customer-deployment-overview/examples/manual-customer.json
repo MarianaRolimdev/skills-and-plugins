@@ -1,0 +1,18 @@
+{
+  "customer": "Example Manual Customer",
+  "researched_on": "2026-11-20",
+  "activity_status": "Unconfirmed",
+  "customer_heading_level": 1,
+  "facts": [
+    {"id":"manual","classification":"A","confidence":"Confirmed","statement":"Manual Dataverse solution export and import","evidence":[{"type":"user","source":"Illustrative customer process confirmed by the team"}]},
+    {"id":"core","classification":"A","confidence":"Confirmed","statement":"Example Main","evidence":[{"type":"repository","source":"Illustrative solution manifest","repository":"example/manual-customer","file":"CRM/Solutions/Main/Solution.xml","lines":"4-12"}]},
+    {"id":"uat_path","classification":"A","confidence":"Confirmed","statement":"Export from DEV and import into UAT","evidence":[{"type":"user","source":"Illustrative customer process confirmed by the team"}]},
+    {"id":"pipeline_gap","classification":"D","confidence":"To be confirmed","statement":"Pipeline use has not been verified","evidence":[]}
+  ],
+  "lookup": {
+    "Deployment method":["manual"],
+    "DEV -> UAT":["uat_path"],
+    "Pipeline/workflow":["pipeline_gap"]
+  },
+  "solutions": [{"name_fact":"core","fields":{"Deployment method":["manual"]}}]
+}

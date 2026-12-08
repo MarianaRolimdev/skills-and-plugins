@@ -127,12 +127,14 @@ try {
     }
     $repeatSteps = [System.IO.File]::ReadAllText($stepsMerge, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
     $repeatSteps.document_sha256 = $stepsHash
+    $repeatSteps.enforce_compact_lookup = $false
     $repeatStepsPath = Join-Path $root 'repeat-steps.json'
     [System.IO.File]::WriteAllText($repeatStepsPath, ($repeatSteps | ConvertTo-Json -Depth 20), (New-Object System.Text.UTF8Encoding($false)))
     & $merge -DocumentPath $guide -InputPath $repeatStepsPath
     if ((Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash -ne $stepsHash) { throw 'Repeated numbered steps should be a no-op.' }
     $changedSteps = [System.IO.File]::ReadAllText($stepsMerge, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
     $changedSteps.document_sha256 = $stepsHash
+    $changedSteps.enforce_compact_lookup = $false
     $changedSteps.sections[0].paragraphs[0] = '1. Changed manual instruction.'
     $changedStepsPath = Join-Path $root 'changed-steps.json'
     [System.IO.File]::WriteAllText($changedStepsPath, ($changedSteps | ConvertTo-Json -Depth 20), (New-Object System.Text.UTF8Encoding($false)))

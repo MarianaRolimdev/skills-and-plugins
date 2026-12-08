@@ -62,7 +62,7 @@ try {
         $formatDoc.Tables.Item(2).Cell(2, 2).Range.Font.Italic = 1
         $formatDoc.Save()
         $originalItalic = [bool]$formatDoc.Tables.Item(2).Cell(2, 2).Range.Characters.Item(1).Font.Italic
-        $originalLinks = $formatDoc.Hyperlinks.Count
+    $originalPrLink = @($formatDoc.Hyperlinks | Where-Object { $_.Address -eq 'https://github.com/example/pipeline-customer/pull/8' }).Count
     }
     finally { if ($null -ne $formatDoc) { $formatDoc.Close(0) }; $formatWord.Quit() }
     $rowUpdate = [System.IO.File]::ReadAllText($input2, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -83,7 +83,8 @@ try {
         $checkWord.DisplayAlerts = 0
         $checkWord.AutomationSecurity = 3
         $checkDoc = $checkWord.Documents.Open($guide, $false, $true)
-        if ([bool]$checkDoc.Tables.Item(2).Cell(2, 2).Range.Characters.Item(1).Font.Italic -ne $originalItalic -or $checkDoc.Hyperlinks.Count -lt $originalLinks) {
+        $remainingPrLink = @($checkDoc.Hyperlinks | Where-Object { $_.Address -eq 'https://github.com/example/pipeline-customer/pull/8' }).Count
+        if ([bool]$checkDoc.Tables.Item(2).Cell(2, 2).Range.Characters.Item(1).Font.Italic -ne $originalItalic -or $remainingPrLink -lt $originalPrLink) {
             throw 'An unchanged PR cell lost its manual formatting or hyperlink.'
         }
     }

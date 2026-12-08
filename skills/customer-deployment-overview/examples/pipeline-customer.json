@@ -1,0 +1,69 @@
+{
+  "customer": "Example Pipeline Customer",
+  "researched_on": "2026-11-20",
+  "activity_status": "Confirmed active",
+  "customer_heading_level": 2,
+  "customer_parent_heading": "Customer chapters",
+  "facts": [
+    {"id":"repository","classification":"A","confidence":"Confirmed","statement":"https://github.com/example/pipeline-customer","evidence":[{"type":"repository","source":"Illustrative repository documentation","repository":"example/pipeline-customer","file":"README.md","lines":"1-5"}]},
+    {"id":"method","classification":"A","confidence":"Confirmed","statement":"Pipeline deployment","evidence":[{"type":"user","source":"Illustrative customer process confirmed by the team"}]},
+    {"id":"pipeline","classification":"A","confidence":"Confirmed","statement":"Example Azure DevOps release pipeline deploys the packaged solution","evidence":[{"type":"pipeline","source":"Illustrative successful release run for Example Core","workflow":"Example release pipeline"}]},
+    {"id":"strategy","classification":"A","confidence":"Confirmed","statement":"Export the main solution as unmanaged, extract it to source control and use the approved pipeline","evidence":[{"type":"user","source":"Illustrative customer process confirmed by the team"}]},
+    {"id":"core_name","classification":"A","confidence":"Confirmed","statement":"Example Core","evidence":[{"type":"repository","source":"Illustrative solution manifest","repository":"example/pipeline-customer","file":"CRM/Solutions/Core/Solution.xml","lines":"4-12"}]},
+    {"id":"extra_name","classification":"A","confidence":"Confirmed","statement":"Example Extra","evidence":[{"type":"repository","source":"Illustrative solution manifest","repository":"example/pipeline-customer","file":"CRM/Solutions/Extra/Solution.xml","lines":"4-12"}]},
+    {"id":"core_purpose","classification":"A","confidence":"Confirmed","statement":"Core customizations","evidence":[{"type":"user","source":"Illustrative customer process confirmed by the team"}]},
+    {"id":"package_type","classification":"A","confidence":"Confirmed","statement":"Managed in UAT and PROD","evidence":[{"type":"user","source":"Illustrative customer process confirmed by the team"}]},
+    {"id":"uat_presence","classification":"C","confidence":"Confirmed","statement":"Example Core was observed in UAT","evidence":[{"type":"environment","source":"Illustrative read-only UAT inspection of Example Core","deployment_evidence":"environment_observation","environment":"ACC","environment_role":"UAT","observed_on":"2026-11-20","solution":"Example Core"}]},
+    {"id":"deployment_detail","classification":"B","confidence":"Confirmed","statement":"Example deployment run 194 for work item 42","evidence":[{"type":"work_item","source":"Illustrative work-item deployment record"}]},
+    {"id":"production_gap","classification":"D","confidence":"To be confirmed","statement":"Production approval requires validation","evidence":[]},
+    {"id":"overview_process","classification":"A","confidence":"Confirmed","statement":"Extract the main solution to source control and use the Example release pipeline to promote changes.","evidence":[{"type":"user","source":"Illustrative customer process confirmed by the team"}]},
+    {"id":"release_definition","classification":"A","confidence":"Confirmed","statement":"Example project > Pipelines > Releases; release definition Example Main Release","evidence":[{"type":"pipeline","source":"Illustrative release definition and project navigation","workflow":"Example Main Release"}]},
+    {"id":"pipeline_path","classification":"A","confidence":"Confirmed","statement":"DEV, UAT and PROD stages consume the same build artifact; stage advancement is manual","evidence":[{"type":"pipeline","source":"Illustrative release definition stage configuration","workflow":"Example Main Release"}]},
+    {"id":"manual_route","classification":"D","confidence":"To be confirmed","statement":"A separate manual solution-import route is To be confirmed","evidence":[]},
+    {"id":"dependencies","classification":"D","confidence":"To be confirmed","statement":"Solution-specific dependencies are To be confirmed","evidence":[]},
+    {"id":"work_tracking","classification":"A","confidence":"Confirmed","statement":"Azure DevOps project Example and its linked work items","evidence":[{"type":"user","source":"Illustrative work tracking confirmed by the team"}]},
+    {"id":"pipeline_notes","classification":"D","confidence":"To be confirmed","statement":"Installed version and functional validation after release are To be confirmed","evidence":[]},
+    {"id":"change_example","classification":"B","confidence":"Confirmed","statement":"Example event change and work item","evidence":[{"type":"work_item","source":"Illustrative PBI 123"}]},
+    {"id":"link_example","classification":"C","confidence":"Confirmed","statement":"PBI 123 is associated with Example Core","evidence":[{"type":"work_item","source":"Illustrative PBI 123 solution details"}]},
+    {"id":"pr_example","classification":"B","confidence":"Confirmed","statement":"PR 8 was merged to main","evidence":[{"type":"pull_request","source":"Illustrative GitHub PR 8"}]},
+    {"id":"uat_example","classification":"B","confidence":"Confirmed","statement":"PBI 123 is in External Testing","evidence":[{"type":"work_item","source":"Illustrative PBI 123 status"}]},
+    {"id":"feedback_example","classification":"B","confidence":"Confirmed","statement":"Feedback 456 is related to PBI 123","evidence":[{"type":"work_item","source":"Illustrative Feedback 456 and PBI 123 link"}]}
+  ],
+  "lookup": {
+    "Repository":["repository"],
+    "Deployment method":["method"],
+    "Pipeline/workflow":["pipeline"],
+    "Solution strategy":["strategy"],
+    "UAT -> PROD":["production_gap"]
+  },
+  "deployment_approach": {
+    "Deployment method": ["method"],
+    "Repository": ["repository"],
+    "Environments": ["strategy"],
+    "Azure DevOps releases": ["release_definition"],
+    "Solution": ["core_name"],
+    "DEV -> UAT": ["pipeline_path"],
+    "UAT -> PROD": ["production_gap"],
+    "Pipeline": ["pipeline"],
+    "Manual deployment": ["manual_route"],
+    "Dependencies": ["dependencies"],
+    "Work-item tracking": ["work_tracking"],
+    "Important notes": ["pipeline_notes"]
+  },
+  "overview": ["overview_process"],
+  "azure_devops_pipeline_facts": ["pipeline"],
+  "solutions": [
+    {"name_fact":"core_name","fields":{"Purpose":["core_purpose"],"Deployment method":["method"],"Managed/Unmanaged":["package_type"],"Azure DevOps pipeline":["pipeline"]}},
+    {"name_fact":"extra_name","fields":{"Deployment method":["method"]}}
+  ],
+  "uat_checks": [{"scope":"Example Core","category":"Solution presence","status":"Verified","fact_ids":["uat_presence"],"notes":"Illustrative evidence only"}],
+  "recent_changes": [{
+    "change":"Event form change",
+    "evidence_fact":"change_example",
+    "work_item":{"type":"PBI","number":123,"url":"https://dev.azure.com/example/_workitems/edit/123","evidence_fact":"change_example"},
+    "work_items":[{"type":"Feedback","number":456,"url":"https://dev.azure.com/example/_workitems/edit/456","evidence_fact":"feedback_example"}],
+    "solutions":[{"name_fact":"core_name","relationship":"Confirmed","evidence_fact":"link_example"}],
+    "pull_requests":[{"number":8,"title":"Add event form validation","author":"Example Author","url":"https://github.com/example/pipeline-customer/pull/8","state":"Merged","target_branch":"main","merged_on":"2026-11-18","evidence_fact":"pr_example"}],
+    "uat":{"status":"External Testing","basis":"work_item","evidence_fact":"uat_example"}
+  }]
+}

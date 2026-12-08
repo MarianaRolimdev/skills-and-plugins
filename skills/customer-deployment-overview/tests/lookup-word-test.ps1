@@ -113,6 +113,9 @@ try {
     [System.IO.File]::WriteAllText($stepsInput, ($canonical | ConvertTo-Json -Depth 20), (New-Object System.Text.UTF8Encoding($false)))
     & python $builder word-input --input $stepsInput --document-hash $legacyHash --output $stepsMerge
     if ($LASTEXITCODE -ne 0) { throw 'Steps input generation failed.' }
+    $stepsEntry = [System.IO.File]::ReadAllText($stepsMerge, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    $stepsEntry.enforce_compact_lookup = $false
+    [System.IO.File]::WriteAllText($stepsMerge, ($stepsEntry | ConvertTo-Json -Depth 20), (New-Object System.Text.UTF8Encoding($false)))
     & $merge -DocumentPath $guide -InputPath $stepsMerge
     $stepsHash = (Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash
     $stepsText = (Inspect-Guide).Text

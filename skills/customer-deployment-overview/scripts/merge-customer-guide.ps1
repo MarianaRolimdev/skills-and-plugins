@@ -345,7 +345,10 @@ try {
     }
     if ($customer.Level -ne [int]$entry.customer_heading_level) { throw 'The existing customer heading level does not match the input.' }
     if ($entry.enforce_compact_lookup -eq $true) {
-        $legacyHeadings = @('Deployment Approach', 'Solutions Overview in UAT', 'Recent Pull Requests', 'Repository and Environments', 'Deployment Lookup', 'Solutions', 'Recent changes and UAT')
+        # These headings belong to the legacy long-form layout. The portable renderer's
+        # current headings, such as "Deployment approach" and "Recent PRs", must remain
+        # idempotent and must not be mistaken for an unreviewed legacy chapter.
+        $legacyHeadings = @('Solutions Overview in UAT', 'Recent Pull Requests', 'Repository and Environments', 'Deployment Lookup', 'Solutions', 'Recent changes and UAT')
         foreach ($paragraph in (Paragraph-Index $document)) {
             if ($paragraph.Start -le $customer.Start -or $paragraph.Start -ge $customer.End) { continue }
             if ($paragraph.Level -gt $customer.Level -and $legacyHeadings -icontains $paragraph.Text) {

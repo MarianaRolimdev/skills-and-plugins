@@ -38,7 +38,7 @@ try {
     foreach ($expected in @('Purpose', 'How to use this guide', 'Customer chapters', 'Example Pipeline Customer', 'Solutions overview', 'Recent PRs', 'Work items in validation', 'Example release pipeline', 'Example Core', 'Example Extra', 'PBI', 'PBI: 123', 'Feedback', 'Feedback: 456', 'Add event form validation', 'Example Author', 'Azure DevOps Deployment Template', '[[END-CUSTOMERS:DO-NOT-DELETE]]')) {
         if ($result.Text.IndexOf($expected, [System.StringComparison]::OrdinalIgnoreCase) -lt 0) { throw "Expected guide content missing: $expected" }
     }
-    if ($result.Tables -ne 3 -or $result.Hyperlinks -lt 3 -or $result.PRNumberLinks -ne 1) { throw 'The guide did not contain the separate tables and clickable PR number, PBI and Feedback links.' }
+    if ($result.Tables -ne 4 -or $result.Hyperlinks -lt 3 -or $result.PRNumberLinks -ne 1) { throw 'The guide did not contain the separate tables and clickable PR number, PBI and Feedback links.' }
     if ($result.Text.Contains('run 194') -or $result.Text.Contains('CRM/Solutions/Core/Solution.xml')) { throw 'Deployment history or internal evidence leaked into the guide.' }
     $customerPos = $result.Text.IndexOf('Example Pipeline Customer', [System.StringComparison]::OrdinalIgnoreCase)
     $markerPos = $result.Text.IndexOf('[[END-CUSTOMERS:DO-NOT-DELETE]]', [System.StringComparison]::OrdinalIgnoreCase)

@@ -6,8 +6,7 @@ description: Use when writing the technical backlog PBI. Produces a concise plai
 # PBI Backlog
 
 ## Language
-English.
-Explanations to the user in European Portuguese.
+Write the backlog update and explanations in English unless the user explicitly requests another language.
 
 ## Rules
 - Include every meaningful technical action completed for the PBI. Do not summarize away technical work that is needed to reproduce, review or deploy the change.

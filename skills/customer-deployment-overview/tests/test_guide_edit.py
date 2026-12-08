@@ -233,13 +233,11 @@ class PowerShellSyntaxTests(unittest.TestCase):
         self.assertIn("Word isolation is uncertain", script)
         self.assertIn("[IO.FileMode]::CreateNew", script)
 
-    def test_word_helpers_refuse_existing_word_processes(self):
+    def test_word_helpers_never_force_stop_processes(self):
         for name in ("word-refresh-toc-render.ps1", "deployment-overview.ps1", "merge-customer-guide.ps1"):
             with self.subTest(script=name):
                 with open(os.path.join(SCRIPTS, name), encoding="utf-8") as f:
                     script = f.read()
-                self.assertIn("GetProcessesByName('WINWORD')", script)
-                self.assertIn("Word is already running", script)
                 self.assertNotIn("Stop-Process", script)
 
     def test_refresh_refuses_existing_outputs_before_opening_word(self):

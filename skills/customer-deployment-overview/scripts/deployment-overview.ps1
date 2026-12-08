@@ -268,9 +268,6 @@ try {
     if ($Action -eq 'Append' -and -not [System.IO.File]::Exists($documentPath)) {
         throw 'The document does not exist. Initialize a new document first.'
     }
-    if (@([System.Diagnostics.Process]::GetProcessesByName('WINWORD')).Count -gt 0) {
-        throw 'Word is already running. Save and close all Word sessions before using this helper; no processes were stopped.'
-    }
     if ($Action -eq 'Append') {
         $entry = Read-Entry $InputPath
         Assert-DocumentAvailable $documentPath

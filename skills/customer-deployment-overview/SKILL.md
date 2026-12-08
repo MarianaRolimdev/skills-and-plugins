@@ -20,7 +20,7 @@ This portable edition has no default customer, organization, repository, environ
 - Treat user reports, repository evidence, live observations, assumptions and conflicts as distinct. A repository, YAML file, PR merge, successful build, work-item state or export alone does not prove a deployment or current installed state.
 - Never infer that a pipeline, solution, UAT, production environment, backup, approval or customer feedback exists. Report the evidence gap and ask when it matters.
 - Before updating a Word guide, obtain explicit permission for that document, inspect and hash the reviewed original, and confirm immediately before the write that it is closed and nobody else is editing or coauthoring it.
-- The Word automation helpers require all Word sessions on the machine to be saved and closed. They refuse to start while a Word process is already running and never stop existing processes. Do not open another Word session until the helper finishes.
+- The Word automation helpers never stop existing processes. They verify the target document's owner file and exclusive access before writing. Do not open or edit the target document until the helper finishes; unrelated Word sessions are not treated as a blocker.
 - Preserve existing chapters, manual content and user-protected sections. Never overwrite an existing guide or workbook, remove a lock file, terminate another person's Word process or bypass a safety check.
 - When a requested change cannot be performed safely, preserve the original, explain the blocker and provide the available copy-ready draft in chat.
 

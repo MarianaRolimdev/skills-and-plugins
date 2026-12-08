@@ -2,7 +2,7 @@
 
 All paths below are examples. Resolve scripts and templates relative to this skill directory; use absolute paths and an existing, user-approved output directory. Prerequisites: Python 3.10+ for validation and artifact generation; Windows, PowerShell 5.1+ and locally installed Word for direct Word updates. Excel is not required to generate the workbook.
 
-Before using any helper that opens Word, ask the user to save and close all Word sessions and avoid opening another until the helper finishes. The helpers refuse to start while a Word process is already running; they never stop existing processes. If an unrelated Word session starts during automation, the helper leaves the application running rather than closing its documents.
+Before using any helper that opens Word, ensure the target guide is saved and closed and avoid opening or editing that target until the helper finishes. The helpers never stop existing Word processes; they verify the target's owner file and exclusive access. An unrelated Word session is not treated as a blocker.
 
 ## Output contract
 

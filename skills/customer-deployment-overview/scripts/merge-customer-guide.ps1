@@ -276,9 +276,6 @@ try {
     Assert-Available $documentPath
     $before = (Get-FileHash -LiteralPath $documentPath -Algorithm SHA256).Hash
     if ($before -ine [string]$entry.document_sha256) { throw 'The document no longer matches the researched hash; inspect it again before editing.' }
-    if (@([System.Diagnostics.Process]::GetProcessesByName('WINWORD')).Count -gt 0) {
-        throw 'Word is already running. Save and close all Word sessions before using this helper; no processes were stopped.'
-    }
     [System.IO.File]::Copy($documentPath, $temp, $false)
     $word = New-Object -ComObject Word.Application
     $word.Visible = $false

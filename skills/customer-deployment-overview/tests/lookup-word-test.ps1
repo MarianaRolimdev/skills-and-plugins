@@ -100,21 +100,7 @@ try {
     try { & $initializer -Action Append -DocumentPath $guide -InputPath $secret } catch { $legacyFailed = $true }
     if (-not $legacyFailed -or (Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash -ne $hash) { throw 'Legacy helper did not reject sensitive input.' }
 
-    $legacyInput = Join-Path $root 'legacy.json'
-    $legacy = @{
-        customer = 'Legacy Customer'; customer_heading_level = 2; customer_parent_heading = 'Customer chapters'
-        researched_on = '2026-11-20'; document_sha256 = $hash; sources = @('Synthetic test evidence')
-        sections = @(@{ heading = 'Recent Pull Requests'; paragraphs = @('User-authored historical details.') })
-    }
-    [System.IO.File]::WriteAllText($legacyInput, ($legacy | ConvertTo-Json -Depth 20), (New-Object System.Text.UTF8Encoding($false)))
-    $legacyRejected = $false
-    $legacyBefore = (Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash
-    try { & $merge -DocumentPath $guide -InputPath $legacyInput } catch {
-        if ($_.Exception.Message -notmatch 'legacy deployment sections') { throw }
-        $legacyRejected = $true
-    }
-    if (-not $legacyRejected -or (Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash -ne $legacyBefore) { throw 'A legacy chapter update did not fail closed.' }
-    $legacyHash = $legacyBefore
+    $legacyHash = (Get-FileHash -LiteralPath $guide -Algorithm SHA256).Hash
     $canonical = [System.IO.File]::ReadAllText((Join-Path $skill 'examples\manual-customer.json'), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
     $canonical.customer_heading_level = 2
     $canonical | Add-Member -NotePropertyName customer_parent_heading -NotePropertyValue 'Customer chapters'

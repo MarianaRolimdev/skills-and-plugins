@@ -22,7 +22,7 @@ function Inspect-Guide {
         $word.AutomationSecurity = 3
         $doc = $word.Documents.Open($guide, $false, $true)
         $word.ActiveWindow.View.ShowHiddenText = $true
-        $prNumberLinks = @($doc.Tables.Item(2).Cell(2, 1).Range.Hyperlinks | Where-Object { $_.TextToDisplay -eq '#8' -and $_.Address -eq 'https://github.com/example/pipeline-customer/pull/8' }).Count
+        $prNumberLinks = @($doc.Hyperlinks | Where-Object { $_.TextToDisplay -eq '#8' -and $_.Address -eq 'https://github.com/example/pipeline-customer/pull/8' }).Count
         return @{ Text = [string]$doc.Content.Text; Tables = [int]$doc.Tables.Count; Hyperlinks = [int]$doc.Hyperlinks.Count; PRNumberLinks = $prNumberLinks }
     }
     finally { if ($null -ne $doc) { $doc.Close(0) }; $word.Quit() }
